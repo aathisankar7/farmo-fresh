@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — FarmOFresh | WhatsApp Order & Inquiry</title>
+  <meta name="description" content="Contact FarmOFresh to place an order, inquire about subscriptions or delivery areas. Reach us via WhatsApp, phone, or email.">
+  <link rel="icon" type="image/png" href="assets/images/fruits.png">
+  <link rel="stylesheet" href="css/root.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .contact-layout{display:grid;grid-template-columns:1fr 1.3fr;gap:var(--space-4xl);align-items:start;padding:var(--space-5xl) 0}
+    .contact-info{display:flex;flex-direction:column;gap:var(--space-xl)}
+    .contact-card{background:white;border-radius:var(--radius-lg);padding:var(--space-xl);box-shadow:var(--shadow-md);display:flex;align-items:flex-start;gap:var(--space-md);transition:all var(--dur-normal) var(--ease-spring)}
+    .contact-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+    .contact-card-icon{width:52px;height:52px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+    .contact-card-icon.green{background:var(--sky-mint)}
+    .contact-card-icon.orange{background:#FFF3E0}
+    .contact-card-icon.wa{background:#E8F8F0}
+    .contact-card h4{font-family:var(--font-display);font-size:1rem;margin-bottom:4px;color:var(--deep-forest)}
+    .contact-card p,.contact-card a{font-size:0.9rem;color:#6a8a6a;line-height:1.6}
+    .contact-card a{color:var(--leaf-green);font-weight:500}
+    .wa-quick{background:linear-gradient(135deg,#25D366,#128C7E);border-radius:var(--radius-xl);padding:var(--space-2xl);color:white;text-align:center}
+    .wa-quick h3{font-family:var(--font-display);font-size:1.4rem;margin-bottom:var(--space-sm)}
+    .wa-quick p{color:rgba(255,255,255,0.85);font-size:0.9rem;margin-bottom:var(--space-xl);line-height:1.65}
+    .wa-options{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-sm)}
+    .wa-option{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);border-radius:var(--radius-md);padding:var(--space-md);cursor:pointer;transition:all var(--dur-normal);text-align:left;color:white;font-size:0.85rem;backdrop-filter:blur(8px)}
+    .wa-option:hover{background:rgba(255,255,255,0.25);transform:translateY(-2px)}
+    .wa-option .wo-icon{font-size:1.3rem;margin-bottom:4px}
+    .contact-form-wrap{background:white;border-radius:var(--radius-xl);padding:var(--space-2xl);box-shadow:var(--shadow-lg)}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-md)}
+    .form-success{display:none;text-align:center;padding:var(--space-2xl);background:var(--sky-mint);border-radius:var(--radius-lg)}
+    .delivery-map{padding:var(--space-5xl) 0;background:var(--cream-white)}
+    .delivery-areas{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-md);margin-top:var(--space-2xl)}
+    .area-pill{background:white;border:1px solid #e0eae0;border-radius:var(--radius-full);padding:0.6rem 1.2rem;text-align:center;font-size:0.85rem;font-weight:500;color:var(--deep-forest);transition:all var(--dur-normal) var(--ease-spring)}
+    .area-pill:hover{background:var(--leaf-green);color:white;border-color:var(--leaf-green);transform:scale(1.05)}
+    .area-pill.active{background:var(--leaf-green);color:white;border-color:var(--leaf-green)}
+    @media(max-width:900px){.contact-layout{grid-template-columns:1fr}.wa-options{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.delivery-areas{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="announcement-bar"> Quick order via WhatsApp — reply in under 60 seconds!</div>
+
+<nav class="navbar scrolled" id="main-nav">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo">
+        <img src="assets/images/logo.png" alt="FarmOFresh Logo" style="height:56px; width:auto; border-radius:8px; object-fit:contain;">
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="juices.html">Juices</a></li>
+        <li><a href="subscriptions.html">Subscribe</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" style="color:var(--leaf-green);font-weight:700">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" class="nav-cart" data-cart-open>
+          <div class="nav-cart-icon-box">
+            🛒
+            <span class="cart-badge" style="display:none">0</span>
+          </div>
+          Cart
+        </a>
+        <a href="#whatsapp" class="btn btn-whatsapp btn-sm"> WhatsApp</a>
+        <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+</nav>
+<div class="mobile-overlay" id="mobile-overlay"></div>
+<aside class="mobile-menu" id="mobile-menu">
+  <button class="mobile-menu-close" id="mobile-close"></button>
+  <div class="mobile-nav-links">
+    <a href="index.html"> Home</a><a href="products.html"> Products</a>
+    <a href="juices.html"> Juices</a><a href="subscriptions.html"> Subscribe</a>
+    <a href="about.html"> About</a><a href="contact.html"> Contact</a>
+  </div>
+  <a href="#whatsapp" class="btn btn-whatsapp" style="margin-top:auto;justify-content:center"> Order on WhatsApp</a>
+</aside>
+
+<div class="page-hero" id="whatsapp">
+  <div class="container page-hero-content">
+    <div class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">›</span><span>Contact</span></div>
+    <h1>Let's Connect </h1>
+    <p>Order via WhatsApp in 60 seconds, or reach us through any channel. We're here 6 AM to 9 PM daily.</p>
+  </div>
+</div>
+
+<section aria-label="Contact information and form">
+  <div class="container">
+    <div class="contact-layout">
+      <!-- Left: info + WhatsApp -->
+      <div class="contact-info reveal-left">
+        <!-- WhatsApp Quick Order -->
+        <div class="wa-quick anim-glow" id="subscribe">
+          <div style="font-size:2.5rem;margin-bottom:var(--space-md)"></div>
+          <h3>Order on WhatsApp</h3>
+          <p>The fastest way to order! Tap any option below to send a pre-filled WhatsApp message. We respond in under 60 seconds.</p>
+          <div class="wa-options">
+            <a class="wa-option" href="https://wa.me/919999999999?text=Hi%20FarmOFresh!%20I%20want%20to%20order%20fresh%20vegetables%20and%20fruits." target="_blank" rel="noopener">
+              <div class="wo-icon"></div>
+              Order Vegetables
+            </a>
+            <a class="wa-option" href="https://wa.me/919999999999?text=Hi%20FarmOFresh!%20I%20want%20to%20order%20fresh%20fruits." target="_blank" rel="noopener">
+              <div class="wo-icon"></div>
+              Order Fruits
+            </a>
+            <a class="wa-option" href="https://wa.me/919999999999?text=Hi%20FarmOFresh!%20I%20want%20to%20order%20tender%20coconut." target="_blank" rel="noopener">
+              <div class="wo-icon"></div>
+              Tender Coconut
+            </a>
+            <a class="wa-option" href="https://wa.me/919999999999?text=Hi%20FarmOFresh!%20I%20want%20fresh%20sugarcane%20juice." target="_blank" rel="noopener">
+              <div class="wo-icon"></div>
+              Sugarcane Juice
+            </a>
+            <a class="wa-option" href="https://wa.me/919999999999?text=Hi%20FarmOFresh!%20I%20want%20to%20subscribe%20to%20a%20fresh%20box." target="_blank" rel="noopener">
+              <div class="wo-icon"></div>
+              Subscribe to Box
+            </a>
+            <a class="wa-option" href="https://wa.me/919999999999?text=Hi%20FarmOFresh!%20I%20have%20a%20question." target="_blank" rel="noopener">
+              <div class="wo-icon"></div>
+              General Query
+            </a>
+          </div>
+        </div>
+
+        <!-- Contact cards -->
+        <div class="contact-card">
+          <div class="contact-card-icon green"></div>
+          <div>
+            <h4>Call Us</h4>
+            <p>Mon–Sun, 6 AM – 9 PM</p>
+            <a href="tel:+919999999999">+91 99999 99999</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon orange"></div>
+          <div>
+            <h4>Email Us</h4>
+            <p>We reply within 4 hours</p>
+            <a href="mailto:hello@farmofresh.in">hello@farmofresh.in</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon green"></div>
+          <div>
+            <h4>Our Hub</h4>
+            <p>FarmOFresh Hub,<br>Jubilee Hills, Hyderabad,<br>Telangana 500033</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon orange">⏰</div>
+          <div>
+            <h4>Operating Hours</h4>
+            <p>Monday — Sunday<br>6:00 AM – 9:00 PM<br>Order by 10 AM for same-day delivery</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: form -->
+      <div class="reveal-right">
+        <div class="contact-form-wrap">
+          <h2 style="font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:0.5rem;color:var(--deep-forest)">Send Us a Message</h2>
+          <p style="color:#8a9a8a;font-size:0.9rem;margin-bottom:var(--space-xl)">For orders, subscriptions, or general inquiries. We'll get back to you within 4 hours.</p>
+
+          <div id="form-success" class="form-success">
+            <div style="font-size:3rem;margin-bottom:1rem"></div>
+            <h3 style="font-family:'Playfair Display',serif;color:var(--deep-forest);margin-bottom:0.5rem">Message Received!</h3>
+            <p style="color:#6a8a6a">We'll reach out within 4 hours. For faster response, use our WhatsApp button.</p>
+          </div>
+
+          <form id="contact-form" onsubmit="handleFormSubmit(event)" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="c-name">Full Name *</label>
+                <input type="text" id="c-name" class="form-input" placeholder="Your name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="c-phone">Mobile Number *</label>
+                <input type="tel" id="c-phone" class="form-input" placeholder="+91 98765 43210" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-email">Email Address</label>
+              <input type="email" id="c-email" class="form-input" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-area">Delivery Area</label>
+              <input type="text" id="c-area" class="form-input" placeholder="e.g. Banjara Hills, Hyderabad">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-subject">Subject *</label>
+              <select id="c-subject" class="form-select form-input" required>
+                <option value="">— Select topic —</option>
+                <option>Place an Order</option>
+                <option>Subscribe to Fresh Box</option>
+                <option>Delivery Area Query</option>
+                <option>Order Tracking</option>
+                <option>Product Availability</option>
+                <option>Feedback / Complaint</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-msg">Message *</label>
+              <textarea id="c-msg" class="form-textarea" placeholder="Tell us what you need — products, quantity, delivery address, preferred slot..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center" id="form-submit-btn">
+               Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Delivery areas -->
+<section class="delivery-map" aria-label="Delivery areas in Hyderabad">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-eyebrow">Delivery Coverage</div>
+      <h2 class="section-title">We Deliver Across <span class="text-gradient">Hyderabad</span></h2>
+      <p class="section-subtitle" style="margin:0 auto var(--space-2xl)">Currently serving these areas. Don't see yours? WhatsApp us — we're expanding!</p>
+    </div>
+    <div class="delivery-areas stagger-children" role="list">
+      <div class="area-pill active" role="listitem">Banjara Hills</div>
+      <div class="area-pill" role="listitem">Jubilee Hills</div>
+      <div class="area-pill" role="listitem">Kondapur</div>
+      <div class="area-pill" role="listitem">Madhapur</div>
+      <div class="area-pill" role="listitem">Gachibowli</div>
+      <div class="area-pill" role="listitem">Hitech City</div>
+      <div class="area-pill" role="listitem">Begumpet</div>
+      <div class="area-pill" role="listitem">SR Nagar</div>
+      <div class="area-pill" role="listitem">Ameerpet</div>
+      <div class="area-pill" role="listitem">Kukatpally</div>
+      <div class="area-pill" role="listitem">Manikonda</div>
+      <div class="area-pill" role="listitem">Nallagandla</div>
+      <div class="area-pill" role="listitem">Miyapur</div>
+      <div class="area-pill" role="listitem">Film Nagar</div>
+      <div class="area-pill" role="listitem">Tolichowki</div>
+      <div class="area-pill" role="listitem">Mehdipatnam</div>
+    </div>
+    <div class="reveal" style="text-align:center;margin-top:var(--space-2xl)">
+      <p style="color:#8a9a8a;margin-bottom:1rem">Don't see your area? We might still deliver!</p>
+      <a href="https://wa.me/919999999999?text=Hi! I want to check if FarmOFresh delivers to my area." class="btn btn-whatsapp" target="_blank" rel="noopener">
+         Check My Area on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container" style="position:relative;z-index:2;padding-top:3rem;text-align:center">
+    <p style="color:rgba(255,255,255,0.6);font-size:0.85rem">© 2026 FarmOFresh.  — <a href="index.html" style="color:var(--lime-fresh)">Back to Home</a></p>
+  </div>
+</footer>
+
+<div class="wa-float">
+  <a href="https://wa.me/919999999999?text=Hi%20FarmOFresh!" class="wa-float-btn" target="_blank" rel="noopener"></a>
+  <div class="wa-tooltip">Chat with Us</div>
+</div>
+
+<div class="mobile-overlay" id="cart-overlay"></div>
+<aside class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-sidebar-header"><h2 class="cart-sidebar-title"> Cart</h2><button class="cart-close" id="cart-close"></button></div>
+  <div class="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span class="cart-total-amount">₹0</span></div>
+    <a href="cart.html" class="btn btn-primary" style="justify-content:center">Checkout →</a>
+    <button class="btn btn-whatsapp" id="btn-whatsapp-cart" style="width:100%;justify-content:center"> WhatsApp Order</button>
+  </div>
+</aside>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/core.js"></script>
+<script>
+function handleFormSubmit(e) {
+  e.preventDefault();
+  const btn = document.getElementById('form-submit-btn');
+  const name = document.getElementById('c-name').value.trim();
+  const phone = document.getElementById('c-phone').value.trim();
+  const msg = document.getElementById('c-msg').value.trim();
+  const subject = document.getElementById('c-subject').value;
+
+  if (!name || !phone || !msg || !subject) {
+    showToast(' Please fill all required fields', 'warning');
+    return;
+  }
+
+  btn.textContent = '⏳ Sending...';
+  btn.disabled = true;
+
+  // WhatsApp fallback
+  const waMessage = `Hi FarmOFresh! I'm ${name} (${phone}).\n\nSubject: ${subject}\n\n${msg}`;
+  setTimeout(() => {
+    document.getElementById('contact-form').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+    // Also open WhatsApp
+    window.open(`https://wa.me/919999999999?text=${encodeURIComponent(waMessage)}`, '_blank');
+  }, 1000);
+}
+
+// Area pills
+document.querySelectorAll('.area-pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('.area-pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

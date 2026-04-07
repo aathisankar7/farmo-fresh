@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmOFresh — Farm to Your Door in 24 Hours | Fresh Fruits, Vegetables & Juices</title>
+  <meta name="description" content="FarmOFresh delivers farm-fresh fruits, vegetables, tender coconut, and made-to-order sugarcane juice sourced directly from farmers to your door in 24 hours. Hyderabad's freshest delivery service.">
+  <meta name="keywords" content="farm fresh vegetables, fruits delivery, tender coconut, sugarcane juice, organic produce, Hyderabad delivery, FarmOFresh">
+  <meta property="og:title" content="FarmOFresh — Farm to Your Door in 24 Hours">
+  <meta property="og:description" content="Fresh fruits, vegetables, tender coconut and made-to-order sugarcane juice. Direct from farm. Delivered in 24 hours.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/images/fruits.png">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/root.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/home.css">
+</head>
+<body>
+
+<!--  PAGE LOADER  -->
+<div id="page-loader" aria-hidden="true">
+  <img src="assets/images/farm_hero_bg.png" alt="" style="height:80px;width:80px;border-radius:50%;object-fit:cover">
+  <div class="loader-text">Growing freshness just for you…</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+
+
+<header class="main-header">
+  <!--  ANNOUNCEMENT BAR  -->
+  <div class="announcement-bar" role="marquee">
+    <span> Same-day delivery on orders before 10 AM</span>
+    <span>•</span>
+    <span> Fresh tender coconut — peeled on order</span>
+    <span>•</span>
+    <span> Made-to-order sugarcane juice delivered in 60 min</span>
+    <span>•</span>
+    <span> Subscribe & save up to 25% every week</span>
+  </div>
+
+  <!--  NAVBAR  -->
+  <nav class="navbar transparent" id="main-nav" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="navbar-inner">
+        <!-- Logo -->
+        <a href="index.html" class="navbar-logo" aria-label="FarmOFresh Home">
+          <img src="assets/images/logo.png" alt="FarmOFresh Logo" id="nav-logo-img" style="height:56px; width:auto; border-radius:8px; object-fit:contain;">
+        </a>
+
+        <!-- Desktop Nav -->
+        <ul class="nav-links" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li class="nav-dropdown">
+            <a href="products.html">Products </a>
+            <div class="nav-dropdown-menu">
+              <a href="products.html?cat=fruits">Fresh Fruits</a>
+              <a href="products.html?cat=vegetables">Vegetables</a>
+              <a href="products.html?cat=greens">Fresh Greens</a>
+              <a href="products.html?cat=coconut">Tender Coconut</a>
+              <a href="products.html?cat=boxes">Combo Boxes</a>
+            </div>
+          </li>
+          <li><a href="juices.html">Fresh Juices</a></li>
+          <li><a href="subscriptions.html">Subscribe</a></li>
+          <li><a href="why-farmofresh.html">Why Us</a></li>
+          <li><a href="delivery.html">Delivery</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <!-- Actions -->
+        <div class="nav-actions">
+          <a href="cart.html" class="nav-cart" data-cart-open aria-label="View cart" id="nav-cart-link">
+            <div class="nav-cart-icon-box">
+              🛒
+              <span class="cart-badge" aria-label="Items in cart" style="display:none">0</span>
+            </div>
+            Cart
+          </a>
+          <a href="contact.html#whatsapp" class="btn btn-whatsapp btn-sm">
+            Order Now
+          </a>
+          <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-overlay" id="mobile-overlay"></div>
+<aside class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+  <button class="mobile-menu-close" id="mobile-close" aria-label="Close menu"></button>
+  <div class="mobile-nav-links">
+    <a href="index.html"><span class="mn-icon"></span> Home</a>
+    <a href="products.html"><span class="mn-icon"></span> All Products</a>
+    <a href="juices.html"><span class="mn-icon"></span> Fresh Juices</a>
+    <a href="subscriptions.html"><span class="mn-icon"></span> Subscribe & Save</a>
+    <a href="why-farmofresh.html"><span class="mn-icon"></span> Why FarmOFresh</a>
+    <a href="delivery.html"><span class="mn-icon"></span> Delivery Areas</a>
+    <a href="about.html"><span class="mn-icon"></span> About Us</a>
+    <a href="contact.html"><span class="mn-icon"></span> Contact</a>
+  </div>
+  <a href="contact.html#whatsapp" class="btn btn-whatsapp" style="margin-top:auto;justify-content:center">
+     Order on WhatsApp
+  </a>
+</aside>
+
+<!--  HERO SECTION  -->
+<section class="hero" role="banner" id="hero" aria-label="Hero section">
+  <!-- Background video -->
+  <div class="hero-video-wrap">
+    <video class="hero-video" autoplay muted loop playsinline preload="auto"
+      poster="assets/images/proc-harvest.jpg" aria-hidden="true">
+      <source src="assets/hero-video.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- Overlay -->
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <!-- Particles -->
+  <div id="hero-particles" aria-hidden="true"></div>
+
+  <!-- Content -->
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-content-inner">
+        <div class="hero-eyebrow hero-badge">
+          <span class="dot" aria-hidden="true"></span>
+          Direct Farm Sourcing • Hygienic Packing • 24hr Delivery
+        </div>
+
+        <h1 class="hero-title text-display">
+          Farm to Your Door
+          <span class="accent">in 24 Hours.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Fresh fruits, leafy greens, peeled tender coconut, and made-to-order sugarcane juice — sourced directly from farmers and delivered with care.
+        </p>
+      </div>
+
+      <div class="hero-cta-group hero-cta stagger-children">
+        <a href="products.html" class="btn btn-primary btn-lg stagger-ready" id="btn-shop-now">
+          Shop Now
+        </a>
+        <a href="contact.html#whatsapp" class="btn btn-whatsapp btn-lg stagger-ready" id="btn-order-wa">
+          Order on WhatsApp
+        </a>
+        <a href="#products" class="btn btn-ghost btn-lg stagger-ready" id="btn-explore">
+          View Fresh Picks →
+        </a>
+      </div>
+
+      <!-- Social proof -->
+      <div class="hero-trust hero-cta stagger-children">
+        <div class="hero-trust-avatars stagger-ready" aria-hidden="true">
+          <div class="hero-trust-avatar">P</div>
+          <div class="hero-trust-avatar">R</div>
+          <div class="hero-trust-avatar">S</div>
+          <div class="hero-trust-avatar">+</div>
+        </div>
+        <span class="stagger-ready">Trusted by <strong style="color:var(--lime-fresh)">2,400+</strong> happy families in Hyderabad</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="scroll-mouse"></div>
+    <span>Scroll to explore</span>
+  </div>
+</section>
+
+<!--  HIGHLIGHT BAR  -->
+<div class="highlight-bar stagger-children reveal" role="list" aria-label="Key features">
+  <div class="highlight-item stagger-ready" role="listitem">
+    <div class="highlight-icon"><img src="assets/images/proc-harvest.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:4px"></div>
+    <div class="highlight-title">Farm Fresh</div>
+    <div class="highlight-sub">Direct sourcing</div>
+  </div>
+  <div class="highlight-item stagger-ready" role="listitem">
+    <div class="highlight-icon"><img src="assets/images/proc-packing.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:4px"></div>
+    <div class="highlight-title">Hygienic Pack</div>
+    <div class="highlight-sub">ISO standards</div>
+  </div>
+  <div class="highlight-item stagger-ready" role="listitem">
+    <div class="highlight-icon"><img src="assets/images/proc-quality.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:4px"></div>
+    <div class="highlight-title">Fresh Orders</div>
+    <div class="highlight-sub">Daily packing</div>
+  </div>
+  <div class="highlight-item stagger-ready" role="listitem">
+    <div class="highlight-icon"><img src="assets/images/cat-juice.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:4px"></div>
+    <div class="highlight-title">Made-to-Order</div>
+    <div class="highlight-sub">Fresh juices</div>
+  </div>
+  <div class="highlight-item stagger-ready" role="listitem">
+    <div class="highlight-icon"><img src="assets/images/proc-delivery.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:4px"></div>
+    <div class="highlight-title">Fast Delivery</div>
+    <div class="highlight-sub">Same day</div>
+  </div>
+  <div class="highlight-item stagger-ready" role="listitem">
+    <div class="highlight-icon"><img src="assets/images/proc-order.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:4px"></div>
+    <div class="highlight-title">Quality Check</div>
+    <div class="highlight-sub">100% fresh</div>
+  </div>
+</div>
+
+<!--  STATS BAND  -->
+<section class="stats-band" aria-label="Our impact in numbers">
+  <div class="container">
+    <div class="stats-grid stagger-children">
+      <div class="stat-item">
+        <div class="stat-num"><span data-count="2400" data-suffix="+">0</span></div>
+        <div class="stat-lbl">Happy Customers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><span data-count="50" data-suffix="+">0</span></div>
+        <div class="stat-lbl">Partner Farms</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><span data-count="98" data-suffix="%">0</span></div>
+        <div class="stat-lbl">Freshness Rating</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><span data-count="24" data-suffix="hr">0</span></div>
+        <div class="stat-lbl">Farm to Door</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--  CATEGORIES SECTION  -->
+<section class="categories-section" id="categories" aria-label="Browse categories">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-eyebrow">Browse by Category</div>
+      <h2 class="section-title">Everything Fresh, <span class="text-gradient">One Place</span></h2>
+      <p class="section-subtitle" style="margin:0 auto var(--space-3xl)">
+        From farm-picked fruits to made-to-order sugarcane juice — curated freshness for every need.
+      </p>
+    </div>
+
+    <div class="categories-grid stagger-children">
+      <!-- Large card: Fruits -->
+      <a href="products.html?cat=fruits" class="category-card large" aria-label="Browse Fresh Fruits">
+        <img src="assets/images/cat-fruits.jpg" alt="Fresh Fruits" loading="lazy">
+        <div class="category-card-overlay">
+          <div class="category-card-title">Fresh Fruits</div>
+          <div class="category-card-count">12+ varieties daily</div>
+        </div>
+        <div class="category-card-arrow" aria-hidden="true">→</div>
+      </a>
+
+      <!-- Vegetables -->
+      <a href="products.html?cat=vegetables" class="category-card" aria-label="Vegetables">
+        <img src="assets/images/cat-veggies.jpg" alt="Fresh Vegetables" loading="lazy">
+        <div class="category-card-overlay">
+          <div class="category-card-title">Vegetables</div>
+          <div class="category-card-count">20+ fresh picks</div>
+        </div>
+        <div class="category-card-arrow" aria-hidden="true">→</div>
+      </a>
+
+      <!-- Tender Coconut -->
+      <a href="products.html?cat=coconut" class="category-card" aria-label="Tender Coconut">
+        <img src="assets/images/cat-coconut.jpg" alt="Tender Coconut" loading="lazy">
+        <div class="category-card-overlay">
+          <div class="category-card-title">Tender Coconut</div>
+          <div class="category-card-count">Peeled on order</div>
+        </div>
+        <div class="category-card-arrow" aria-hidden="true">→</div>
+      </a>
+
+      <!-- Sugarcane Juice -->
+      <a href="juices.html" class="category-card" aria-label="Fresh Juices">
+        <img src="assets/images/cat-juice.jpg" alt="Sugarcane Juice" loading="lazy">
+        <div class="category-card-overlay">
+          <div class="category-card-title">Fresh Juices</div>
+          <div class="category-card-count">Made to order</div>
+        </div>
+        <div class="category-card-arrow" aria-hidden="true">→</div>
+      </a>
+
+      <!-- Combo Boxes -->
+      <a href="products.html?cat=boxes" class="category-card" aria-label="Combo Boxes">
+        <img src="assets/images/cat-boxes.jpg" alt="Combo Boxes" loading="lazy">
+        <div class="category-card-overlay">
+          <div class="category-card-title">Combo Boxes</div>
+          <div class="category-card-count">Best value packs</div>
+        </div>
+        <div class="category-card-arrow" aria-hidden="true">→</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!--  PRODUCTS SECTION  -->
+<section class="products-section" id="products" aria-label="Featured products">
+  <div class="container">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:var(--space-xl)">
+      <div class="reveal">
+        <div class="section-eyebrow">Today's Freshness</div>
+        <h2 class="section-title" style="margin-bottom:0">Farm's <span class="text-gradient">Best Picks</span></h2>
+      </div>
+      <a href="products.html" class="btn btn-outline reveal">View All Products →</a>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="products-tabs stagger-children" role="tablist" aria-label="Filter products">
+      <button class="product-tab active" data-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="product-tab" data-filter="fruits"     role="tab">Fruits</button>
+      <button class="product-tab" data-filter="vegetables" role="tab">Veggies</button>
+      <button class="product-tab" data-filter="coconut"    role="tab">Coconut</button>
+      <button class="product-tab" data-filter="juices"     role="tab">Juices</button>
+      <button class="product-tab" data-filter="boxes"      role="tab">Boxes</button>
+    </div>
+
+    <!-- Products grid (rendered by JS) -->
+    <div class="products-grid stagger-children" id="products-grid" role="list">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="products-cta reveal">
+      <a href="products.html" class="btn btn-primary btn-lg" id="btn-view-all">
+        View All 50+ Products
+      </a>
+    </div>
+  </div>
+</section>
+
+<!--  FRESHNESS PROMISE  -->
+<section class="promise-section" aria-label="Our freshness promise">
+  <div class="container">
+    <div class="promise-grid">
+      <div class="promise-image reveal-left">
+        <img src="assets/images/farmer.png" alt="Our partner farmer in his field" loading="lazy">
+        <div class="promise-badge-float" aria-hidden="true">
+          <div class="num">24<span style="font-size:1rem">hr</span></div>
+          <div class="lbl">Farm to Door</div>
+        </div>
+      </div>
+
+      <div class="promise-content reveal-right">
+        <div class="section-eyebrow">The FarmOFresh Promise</div>
+        <h2 class="section-title">From Soil to <br> Your Table,<br> <em>Fresh</em></h2>
+        <p class="section-subtitle">
+          We work directly with farmers across South India to bring you produce that's harvested, processed, and delivered — all within 24 hours. No middlemen. No cold storage delays.
+        </p>
+
+        <div class="promise-list stagger-children">
+          <div class="promise-item">
+            <div class="promise-item-icon"></div>
+            <div class="promise-item-text">
+              <h4>Direct Farm Sourcing</h4>
+              <p>We partner with 50+ farms to source produce at peak freshness — eliminating middlemen and ensuring you get the best quality at fair prices.</p>
+            </div>
+          </div>
+          <div class="promise-item">
+            <div class="promise-item-icon"></div>
+            <div class="promise-item-text">
+              <h4>Hygienic Processing</h4>
+              <p>All produce is handled in clean, temperature-controlled environments. Tender coconuts are peeled on order. Juices are pressed fresh on demand.</p>
+            </div>
+          </div>
+          <div class="promise-item">
+            <div class="promise-item-icon"></div>
+            <div class="promise-item-text">
+              <h4>Smart Packing & Fast Delivery</h4>
+              <p>Eco-friendly packaging designed to preserve freshness. Orders placed by 10 AM get same-day delivery. Fruit and vegetable boxes are curated daily.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <a href="why-farmofresh.html" class="btn btn-ghost btn-lg">Learn Our Story →</a>
+          <a href="about.html" class="btn btn-outline btn-lg" style="border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.85)">Meet the Farmers</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--  PROCESS SECTION  -->
+<section class="process-section" aria-label="Our farm to door process">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-eyebrow">How It Works</div>
+      <h2 class="section-title">Fresh in <span class="text-gradient">5 Simple Steps</span></h2>
+      <p class="section-subtitle" style="margin:0 auto var(--space-3xl)">
+        Our streamlined farm-to-door process ensures every order reaches you at its absolute freshest.
+      </p>
+    </div>
+
+    <div class="process-grid stagger-children">
+      <div class="process-step">
+        <div class="process-icon-wrap" style="overflow:hidden;background:none;border:none">
+          <img src="assets/images/proc-harvest.jpg" alt="Farm Harvest" style="width:100%;height:100%;object-fit:cover">
+          <span class="process-step-num">1</span>
+        </div>
+        <div class="process-connector" aria-hidden="true"></div>
+        <h3 class="process-title">Farm Harvest</h3>
+        <p class="process-desc">Early morning harvests directly from our partner farms across South India.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-icon-wrap" style="overflow:hidden;background:none;border:none">
+          <img src="assets/images/proc-quality.jpg" alt="Quality Check" style="width:100%;height:100%;object-fit:cover">
+          <span class="process-step-num">2</span>
+        </div>
+        <div class="process-connector" aria-hidden="true"></div>
+        <h3 class="process-title">Quality Check</h3>
+        <p class="process-desc">Every batch inspected for freshness, size, and quality by our expert team.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-icon-wrap" style="overflow:hidden;background:none;border:none">
+          <img src="assets/images/proc-packing.jpg" alt="Hygiene Pack" style="width:100%;height:100%;object-fit:cover">
+          <span class="process-step-num">3</span>
+        </div>
+        <div class="process-connector" aria-hidden="true"></div>
+        <h3 class="process-title">Hygiene Pack</h3>
+        <p class="process-desc">Washed, sorted, and packed in eco-friendly, temperature-safe packaging.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-icon-wrap" style="overflow:hidden;background:none;border:none">
+          <img src="assets/images/proc-order.jpg" alt="You Order" style="width:100%;height:100%;object-fit:cover">
+          <span class="process-step-num">4</span>
+        </div>
+        <div class="process-connector" aria-hidden="true"></div>
+        <h3 class="process-title">You Order</h3>
+        <p class="process-desc">Browse, add to cart, or call/WhatsApp. Easy ordering in 60 seconds.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-icon-wrap" style="overflow:hidden;background:none;border:none">
+          <img src="assets/images/proc-delivery.jpg" alt="Door Delivery" style="width:100%;height:100%;object-fit:cover">
+          <span class="process-step-num">5</span>
+        </div>
+        <h3 class="process-title">Door Delivery</h3>
+        <p class="process-desc">Fast, friendly delivery. Your freshness arrives same day or next morning.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--  JUICE SECTION  -->
+<section class="juice-section" aria-label="Fresh Juices section">
+  <div class="container">
+    <div class="juice-grid">
+      <div class="juice-content">
+        <div class="section-eyebrow">Made to Order</div>
+        <h2 class="section-title">Nature's Sweetest <br><span style="color:var(--lime-fresh)">Fresh Pressed Juices</span></h2>
+        <p class="section-subtitle">
+          Every glass of our sugarcane juice is pressed the moment you order. No preservatives. No dilution. Pure, natural, and delivered cold.
+        </p>
+
+        <div class="juice-features stagger-children">
+          <div class="juice-feature"> Farm-fresh sugarcane stalks sourced daily</div>
+          <div class="juice-feature"> With ginger & lemon for natural zing</div>
+          <div class="juice-feature"> Delivered cold within 60 minutes</div>
+          <div class="juice-feature"> Zero preservatives or artificial flavours</div>
+        </div>
+
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <a href="juices.html" class="btn btn-primary btn-lg" id="btn-explore-juice">
+             Explore Juices
+          </a>
+          <a href="contact.html#whatsapp" class="btn btn-whatsapp btn-lg">
+             Order Juice Now
+          </a>
+        </div>
+      </div>
+
+      <div class="juice-image" style="border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-xl);">
+        <video src="assets/videos/sugarcane_machine.mp4" autoplay loop muted playsinline style="width: 100%; height: 100%; object-fit: cover; display: block;"></video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--  TESTIMONIALS  -->
+<section class="testimonials-section" aria-label="Customer testimonials">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-eyebrow">What Customers Say</div>
+      <h2 class="section-title">Loved by <span class="text-gradient">2,400+ Families</span></h2>
+    </div>
+
+    <div class="testimonials-grid stagger-children">
+      <!-- Testimonial 1 -->
+      <article class="testimonial-card">
+        <div class="testimonial-stars" aria-label="5 stars"></div>
+        <p class="testimonial-text">
+          "The difference is unbelievable. Their spinach actually smells like it just came from the farm. My entire family noticed. We subscribe every week now — it's become part of our routine."
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">
+            <img src="assets/images/user_priya.png" alt="Priya Sharma" loading="lazy">
+          </div>
+          <div>
+            <div class="testimonial-name">Priya Sharma</div>
+            <div class="testimonial-loc">Banjara Hills, Hyderabad</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Testimonial 2 -->
+      <article class="testimonial-card">
+        <div class="testimonial-stars" aria-label="5 stars"></div>
+        <p class="testimonial-text">
+          "Ordered tender coconut at 9 AM and it was at my door by 11! Freshly peeled, perfectly sweet. This is the freshest produce I've ever had in the city. Highly recommend FarmOFresh."
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">
+            <img src="assets/images/user_ravi.png" alt="Ravi Kumar" loading="lazy">
+          </div>
+          <div>
+            <div class="testimonial-name">Ravi Kumar</div>
+            <div class="testimonial-loc">Kondapur, Hyderabad</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Testimonial 3 -->
+      <article class="testimonial-card">
+        <div class="testimonial-stars" aria-label="5 stars"></div>
+        <p class="testimonial-text">
+          "The sugarcane juice subscription is a game-changer. Fresh ginger, natural sweetness, and delivered cold? It's better than anything I've had at a restaurant. FarmOFresh is incredible."
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">
+            <img src="assets/images/user_sunita.png" alt="Sunita Reddy" loading="lazy">
+          </div>
+          <div>
+            <div class="testimonial-name">Sunita Reddy</div>
+            <div class="testimonial-loc">Jubilee Hills, Hyderabad</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!--  SUBSCRIPTION CTA  -->
+<section class="subscribe-cta" aria-label="Subscription plans call to action">
+  <div class="container">
+    <div class="reveal text-center">
+      <p class="text-script" style="font-size:1.6rem;color:rgba(255,255,255,0.9);margin-bottom:0.5rem">
+        Never run out of freshness
+      </p>
+      <h2>Subscribe & Save <span style="color:rgba(255,255,255,0.8)">Up to 25%</span></h2>
+      <p>Get curated farm-fresh boxes delivered weekly, bi-weekly, or monthly. Pause or cancel anytime.</p>
+    </div>
+
+    <div class="subscribe-plans-preview stagger-children">
+      <div class="plan-chip">
+        <div style="font-size:0.7rem;opacity:0.8;margin-bottom:2px">WEEKLY</div>
+        <div>₹399 / week</div>
+      </div>
+      <div class="plan-chip featured">
+        <div style="font-size:0.7rem;opacity:0.7;margin-bottom:2px">MOST POPULAR</div>
+        <div>₹699 / 2 weeks</div>
+      </div>
+      <div class="plan-chip">
+        <div style="font-size:0.7rem;opacity:0.8;margin-bottom:2px">MONTHLY</div>
+        <div>₹1299 / month</div>
+      </div>
+    </div>
+
+    <div class="reveal" style="text-align:center">
+      <a href="subscriptions.html" class="btn btn-ghost btn-lg anim-breathe-orange" id="btn-subscribe">
+        Start Your Subscription
+      </a>
+    </div>
+  </div>
+</section>
+
+<!--  CART SIDEBAR  -->
+<div class="mobile-overlay" id="cart-overlay"></div>
+<aside class="cart-sidebar" id="cart-sidebar" aria-label="Shopping cart">
+  <div class="cart-sidebar-header">
+    <h2 class="cart-sidebar-title">Your Cart</h2>
+    <button class="cart-close" id="cart-close" aria-label="Close cart"></button>
+  </div>
+  <div class="cart-items" role="list"></div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span class="cart-total-amount">₹0</span>
+    </div>
+    <a href="cart.html" class="btn btn-primary" id="btn-checkout" style="justify-content:center">
+      Proceed to Checkout →
+    </a>
+    <button class="btn btn-whatsapp" id="btn-whatsapp-cart" style="width:100%;justify-content:center">
+      Order via WhatsApp
+    </button>
+  </div>
+</aside>
+
+<!--  FOOTER  -->
+<footer class="footer" role="contentinfo">
+  <!-- Wave top -->
+  <div style="position:absolute;top:30px;left:0;right:0;z-index:1;line-height:0" aria-hidden="true">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" style="width:100%;height:80px">
+      <path fill="#FFFDE7" d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,0 L0,0 Z"/>
+    </svg>
+  </div>
+
+  <div class="container" style="position:relative;z-index:2;padding-top:2rem">
+    <div class="footer-grid">
+      <!-- Brand -->
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="assets/images/farm_hero_bg.png" alt="FarmOFresh"
+            style="height:48px;width:48px;border-radius:50%;object-fit:cover">
+          <span style="font-family:'Playfair Display',serif;font-size:1.4rem;color:white;font-weight:700">
+            Farm<span style="color:var(--lime-fresh)">O</span>Fresh
+          </span>
+        </div>
+        <p>
+          Bringing farm-fresh produce directly from South Indian farmers to your doorstep. Fresh, natural, and delivered with love — every single day.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="WhatsApp">WA</a>
+          <a href="#" aria-label="YouTube">YT</a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul role="list">
+          <li><a href="index.html">→ Home</a></li>
+          <li><a href="about.html">→ About Us</a></li>
+          <li><a href="products.html">→ Our Products</a></li>
+          <li><a href="juices.html">→ Fresh Juices</a></li>
+          <li><a href="subscriptions.html">→ Subscribe & Save</a></li>
+          <li><a href="why-farmofresh.html">→ Why Us</a></li>
+          <li><a href="delivery.html">→ Delivery Areas</a></li>
+        </ul>
+      </div>
+
+      <!-- Products -->
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul role="list">
+          <li><a href="products.html?cat=fruits">Fresh Fruits</a></li>
+          <li><a href="products.html?cat=vegetables">Vegetables</a></li>
+          <li><a href="products.html?cat=greens">Leafy Greens</a></li>
+          <li><a href="products.html?cat=coconut">Tender Coconut</a></li>
+          <li><a href="juices.html">Sugarcane Juice</a></li>
+          <li><a href="products.html?cat=boxes">Combo Boxes</a></li>
+          <li><a href="subscriptions.html">Subscriptions</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="footer-col">
+        <h4>Get in Touch</h4>
+        <div class="footer-contact-item">
+          <span class="icon">Loc</span>
+          <span>FarmOFresh Hub, Jubilee Hills, Hyderabad, Telangana 500033</span>
+        </div>
+        <div class="footer-contact-item">
+          <span class="icon">Tel</span>
+          <a href="tel:+919999999999">+91 99999 99999</a>
+        </div>
+        <div class="footer-contact-item">
+          <span class="icon">Mail</span>
+          <a href="mailto:hello@farmofresh.in">hello@farmofresh.in</a>
+        </div>
+        <div class="footer-contact-item">
+          <span class="icon">Hrs</span>
+          <span>Mon–Sun: 6 AM – 9 PM</span>
+        </div>
+        <div style="margin-top:var(--space-lg)">
+          <a href="contact.html#whatsapp" class="btn btn-whatsapp btn-sm" style="gap:6px">
+            Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer bottom -->
+    <div class="footer-bottom">
+      <span>© 2026 FarmOFresh. Made for freshness lovers.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Refund Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!--  WHATSAPP FLOAT  -->
+<div class="wa-float" aria-label="WhatsApp quick order">
+  <a href="https://wa.me/919999999999?text=Hi%20FarmOFresh!%20I'd%20like%20to%20order%20fresh%20produce."
+     class="wa-float-btn" target="_blank" rel="noopener" aria-label="Order on WhatsApp" id="wa-float-link">
+    WA
+  </a>
+  <div class="wa-tooltip" aria-hidden="true">Order on WhatsApp</div>
+</div>
+
+<!--  SCRIPTS  -->
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/core.js"></script>
+
+<script>
+// Init homepage product grid
+document.addEventListener('DOMContentLoaded', () => {
+  const grid = document.getElementById('products-grid');
+  if (grid && typeof PRODUCTS !== 'undefined') {
+    const featured = PRODUCTS.filter(p => p.featured);
+    grid.innerHTML = featured.map(p => renderProductCard(p)).join('');
+    // Init scroll observer for newly added cards
+    setTimeout(() => initScrollAnimations(), 100);
+    initAddToCartButtons();
+  }
+});
+</script>
+
+</body>
+</html>

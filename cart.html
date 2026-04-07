@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart — FarmOFresh | Checkout</title>
+  <meta name="description" content="Review your FarmOFresh cart and place your order with delivery details. Order fresh produce delivered to your door.">
+  <link rel="icon" type="image/png" href="assets/images/fruits.png">
+  <link rel="stylesheet" href="css/root.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .cart-page{min-height:70vh;background:var(--cream-white);padding:var(--space-4xl) 0}
+    .cart-layout{display:grid;grid-template-columns:1fr 400px;gap:var(--space-2xl);align-items:start}
+    .cart-panel{background:white;border-radius:var(--radius-xl);padding:var(--space-2xl);box-shadow:var(--shadow-md)}
+    .cart-panel h2{font-family:var(--font-display);font-size:1.4rem;color:var(--deep-forest);margin-bottom:var(--space-xl);padding-bottom:var(--space-md);border-bottom:2px solid var(--sky-mint)}
+    .cart-page-item{display:flex;gap:var(--space-md);padding:var(--space-lg) 0;border-bottom:1px solid #f5f5f5}
+    .cart-page-item img{width:80px;height:80px;border-radius:var(--radius-md);object-fit:cover;flex-shrink:0}
+    .cpi-info{flex:1}
+    .cpi-name{font-weight:600;font-size:0.95rem;color:var(--deep-forest);margin-bottom:4px}
+    .cpi-cat{font-size:0.75rem;color:var(--lime-fresh);font-weight:600;text-transform:uppercase;letter-spacing:0.08em}
+    .cpi-price{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--leaf-green)}
+    .cpi-qty{display:flex;align-items:center;gap:8px;margin-top:8px}
+    .qty-ctrl{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--leaf-green);background:none;color:var(--leaf-green);font-weight:700;display:flex;align-items:center;justify-content:center;transition:all var(--dur-fast)}
+    .qty-ctrl:hover{background:var(--leaf-green);color:white}
+    .cpi-remove{color:#ddd;font-size:1.1rem;align-self:flex-start;transition:color var(--dur-fast)}
+    .cpi-remove:hover{color:#f44336}
+    .cart-empty{text-align:center;padding:var(--space-4xl) 0;color:#8a9a8a}
+    .cart-empty-icon{font-size:4rem;margin-bottom:var(--space-md)}
+    .order-summary{background:var(--sky-mint);border-radius:var(--radius-lg);padding:var(--space-xl);margin-bottom:var(--space-lg)}
+    .summary-row{display:flex;justify-content:space-between;align-items:center;font-size:0.9rem;margin-bottom:var(--space-sm);color:#6a8a6a}
+    .summary-row.total{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--deep-forest);border-top:2px solid rgba(0,0,0,0.1);padding-top:var(--space-sm);margin-top:var(--space-sm)}
+    .checkout-form{margin-top:var(--space-xl)}
+    .checkout-form h3{font-family:var(--font-display);font-size:1.2rem;color:var(--deep-forest);margin-bottom:var(--space-lg)}
+    .slot-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-sm);margin-bottom:var(--space-md)}
+    .slot-btn{padding:0.6rem;border:2px solid #e0eae0;border-radius:var(--radius-md);background:white;font-size:0.82rem;font-weight:500;color:#6a8a6a;text-align:center;cursor:pointer;transition:all var(--dur-normal)}
+    .slot-btn:hover,.slot-btn.selected{border-color:var(--leaf-green);background:var(--sky-mint);color:var(--leaf-green)}
+    .order-success{display:none;text-align:center;padding:var(--space-3xl);background:var(--sky-mint);border-radius:var(--radius-xl)}
+    @media(max-width:900px){.cart-layout{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="announcement-bar"> Free delivery on orders above ₹299 • Order by 10 AM for same-day delivery</div>
+
+<nav class="navbar scrolled" id="main-nav">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo">
+        <img src="assets/images/logo.png" alt="FarmOFresh Logo" style="height:56px; width:auto; border-radius:8px; object-fit:contain;">
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="subscriptions.html">Subscribe</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" class="nav-cart" style="background:var(--leaf-green);color:white;display:flex;align-items:center;gap:10px;padding:0 5px;border-radius:999px;">
+          <div class="nav-cart-icon-box" style="background:rgba(255,255,255,0.25)">
+            🛒
+            <span class="cart-badge" style="display:none">0</span>
+          </div>
+          Cart
+        </a>
+        <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+</nav>
+<div class="mobile-overlay" id="mobile-overlay"></div>
+<aside class="mobile-menu" id="mobile-menu">
+  <button class="mobile-menu-close" id="mobile-close"></button>
+  <div class="mobile-nav-links">
+    <a href="index.html"> Home</a><a href="products.html"> Products</a>
+    <a href="subscriptions.html"> Subscribe</a><a href="contact.html"> Contact</a>
+  </div>
+</aside>
+
+<div style="background:var(--leaf-green);padding:6rem 0 3rem">
+  <div class="container">
+    <div class="breadcrumb" style="--bs-breadcrumb-divider:'>'" >
+      <a href="index.html" style="color:rgba(255,255,255,0.7)">Home</a>
+      <span class="breadcrumb-sep" style="color:rgba(255,255,255,0.4)">›</span>
+      <a href="products.html" style="color:rgba(255,255,255,0.7)">Products</a>
+      <span class="breadcrumb-sep" style="color:rgba(255,255,255,0.4)">›</span>
+      <span style="color:white">Cart</span>
+    </div>
+    <h1 style="font-family:'Playfair Display',serif;color:white;font-size:2.5rem">Your Cart </h1>
+  </div>
+</div>
+
+<div class="cart-page">
+  <div class="container">
+    <!-- Order success -->
+    <div id="order-success" class="order-success reveal" style="margin-bottom:var(--space-2xl)">
+      <div style="font-size:4rem;margin-bottom:var(--space-lg)"></div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:2rem;color:var(--deep-forest);margin-bottom:var(--space-md)">Order Placed Successfully!</h2>
+      <p style="color:#6a8a6a;max-width:480px;margin:0 auto var(--space-xl)">Your order has been sent to our team via WhatsApp. We'll confirm and begin processing within 30 minutes.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <a href="products.html" class="btn btn-primary"> Continue Shopping</a>
+        <a href="contact.html" class="btn btn-outline"> Contact Us</a>
+      </div>
+    </div>
+
+    <div class="cart-layout" id="cart-main">
+      <!-- Cart items panel -->
+      <div class="cart-panel load-seq-1">
+        <h2>Cart Items</h2>
+        <div id="cart-page-items">
+          <!-- Rendered by JS -->
+        </div>
+        <div style="margin-top:var(--space-xl)">
+          <a href="products.html" class="btn btn-outline btn-sm">← Continue Shopping</a>
+          <button onclick="clearCartPage()" class="btn btn-sm" style="margin-left:1rem;color:#f44336;border:1.5px solid #f44336;border-radius:999px;padding:0.5rem 1.2rem" id="btn-clear"> Clear Cart</button>
+        </div>
+      </div>
+
+      <!-- Checkout panel -->
+      <div class="load-seq-2">
+        <!-- Order summary -->
+        <div class="cart-panel" style="margin-bottom:var(--space-lg)">
+          <h2>Order Summary</h2>
+          <div class="order-summary">
+            <div class="summary-row"><span>Subtotal</span><span id="sum-subtotal">₹0</span></div>
+            <div class="summary-row"><span>Delivery</span><span id="sum-delivery" style="color:var(--leaf-green)">Free</span></div>
+            <div class="summary-row"><span>Savings</span><span id="sum-savings" style="color:var(--leaf-green)">₹0</span></div>
+            <div class="summary-row total"><span>Total</span><span id="sum-total">₹0</span></div>
+          </div>
+
+          <div style="background:#FFF3E0;padding:var(--space-md);border-radius:var(--radius-md);font-size:0.82rem;color:#8a5000;margin-bottom:var(--space-lg)">
+            ⏰ Order before 10 AM for same-day delivery. Orders placed after 10 AM are delivered next morning.
+          </div>
+        </div>
+
+        <!-- Checkout form -->
+        <div class="cart-panel">
+          <h2>Delivery Details</h2>
+          <form id="checkout-form" class="checkout-form" onsubmit="placeOrder(event)" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="o-name">Full Name *</label>
+              <input type="text" id="o-name" class="form-input" placeholder="Name for delivery" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="o-phone">Mobile Number *</label>
+              <input type="tel" id="o-phone" class="form-input" placeholder="+91 98765 43210" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="o-addr">Delivery Address *</label>
+              <textarea id="o-addr" class="form-textarea" style="min-height:80px" placeholder="House/flat no., street, area, landmark" required></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Preferred Delivery Slot</label>
+              <div class="slot-grid" role="group" aria-label="Delivery time slots">
+                <div class="slot-btn selected" data-slot="7AM-10AM" onclick="selectSlot(this)"> 7 AM – 10 AM</div>
+                <div class="slot-btn" data-slot="10AM-1PM" onclick="selectSlot(this)"> 10 AM – 1 PM</div>
+                <div class="slot-btn" data-slot="4PM-7PM" onclick="selectSlot(this)"> 4 PM – 7 PM</div>
+                <div class="slot-btn" data-slot="7PM-9PM" onclick="selectSlot(this)"> 7 PM – 9 PM</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="o-notes">Order Notes (Optional)</label>
+              <input type="text" id="o-notes" class="form-input" placeholder="Special requests, ripeness preference, etc.">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Payment Mode</label>
+              <select id="o-payment" class="form-select form-input">
+                <option>Cash on Delivery</option>
+                <option>UPI / GPay / PhonePe</option>
+                <option>Bank Transfer</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center" id="place-order-btn">
+               Place Order
+            </button>
+            <button type="button" onclick="Cart.orderViaWhatsApp()" class="btn btn-whatsapp" style="width:100%;justify-content:center;margin-top:0.75rem">
+               Order via WhatsApp
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container" style="position:relative;z-index:2;padding-top:3rem;text-align:center">
+    <p style="color:rgba(255,255,255,0.6);font-size:0.85rem">© 2026 FarmOFresh.  — <a href="index.html" style="color:var(--lime-fresh)">Back to Home</a></p>
+  </div>
+</footer>
+
+<div class="wa-float">
+  <a href="https://wa.me/919999999999?text=Hi%20FarmOFresh!" class="wa-float-btn" target="_blank" rel="noopener"></a>
+  <div class="wa-tooltip">Order on WhatsApp</div>
+</div>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/core.js"></script>
+<script>
+let selectedSlot = '7AM-10AM';
+
+function selectSlot(el) {
+  document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedSlot = el.dataset.slot;
+}
+
+function renderCartPage() {
+  const items = Cart.getItems();
+  const container = document.getElementById('cart-page-items');
+  if (!container) return;
+
+  if (items.length === 0) {
+    container.innerHTML = `
+      <div class="cart-empty">
+        <div class="cart-empty-icon"></div>
+        <h3 style="margin-bottom:0.5rem;font-family:'Playfair Display',serif">Your cart is empty</h3>
+        <p style="margin-bottom:1.5rem">Add fresh produce to get started!</p>
+        <a href="products.html" class="btn btn-primary"> Browse Products</a>
+      </div>`;
+    document.getElementById('cart-main').style.gridTemplateColumns = '1fr';
+    document.querySelector('.cart-layout > div:last-child').style.display = 'none';
+    return;
+  }
+
+  container.innerHTML = items.map(item => `
+    <div class="cart-page-item">
+      <img src="${item.image}" alt="${item.name}" loading="lazy">
+      <div class="cpi-info">
+        <div class="cpi-cat">${item.categoryLabel}</div>
+        <div class="cpi-name">${item.name}</div>
+        <div class="cpi-price">₹${(item.price * item.qty).toLocaleString('en-IN')}</div>
+        <div class="cpi-qty">
+          <button class="qty-ctrl" onclick="updatePageQty('${item.id}',-1)">−</button>
+          <span style="font-weight:600;min-width:20px;text-align:center">${item.qty}</span>
+          <button class="qty-ctrl" onclick="updatePageQty('${item.id}',1)">+</button>
+          <span style="font-size:0.78rem;color:#aaa">× ₹${item.price} ${item.unit}</span>
+        </div>
+      </div>
+      <button class="cpi-remove" onclick="removePageItem('${item.id}')" title="Remove"></button>
+    </div>`).join('');
+
+  // Update summary
+  const subtotal = Cart.getTotal();
+  const savings = items.reduce((s, i) => s + (i.originalPrice ? (i.originalPrice - i.price) * i.qty : 0), 0);
+  document.getElementById('sum-subtotal').textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+  document.getElementById('sum-delivery').textContent = subtotal >= 299 ? 'FREE ' : '₹30';
+  document.getElementById('sum-savings').textContent = savings > 0 ? `-₹${savings.toLocaleString('en-IN')}` : '₹0';
+  const total = subtotal + (subtotal >= 299 ? 0 : 30);
+  document.getElementById('sum-total').textContent = `₹${total.toLocaleString('en-IN')}`;
+}
+
+function updatePageQty(id, delta) {
+  Cart.updateQty(id, delta);
+  renderCartPage();
+}
+
+function removePageItem(id) {
+  Cart.removeItem(id);
+  renderCartPage();
+}
+
+function clearCartPage() {
+  if (confirm('Clear all items from cart?')) { Cart.clear(); renderCartPage(); }
+}
+
+function placeOrder(e) {
+  e.preventDefault();
+  const name = document.getElementById('o-name').value.trim();
+  const phone = document.getElementById('o-phone').value.trim();
+  const addr = document.getElementById('o-addr').value.trim();
+  const notes = document.getElementById('o-notes').value.trim();
+  const payment = document.getElementById('o-payment').value;
+
+  if (!name || !phone || !addr) { showToast('Please fill name, phone and address', 'warning'); return; }
+  if (Cart.getCount() === 0) { showToast('Your cart is empty!', 'warning'); return; }
+
+  const btn = document.getElementById('place-order-btn');
+  btn.textContent = '⏳ Placing...';
+  btn.disabled = true;
+
+  // Build WhatsApp message
+  const items = Cart.getItems();
+  let msg = ` *New FarmOFresh Order*\n\n`;
+  msg += `*Customer:* ${name}\n*Phone:* ${phone}\n*Address:* ${addr}\n*Slot:* ${selectedSlot}\n*Payment:* ${payment}\n`;
+  if (notes) msg += `*Notes:* ${notes}\n`;
+  msg += `\n*Items:*\n`;
+  items.forEach(i => { msg += `• ${i.name} × ${i.qty} — ₹${i.price * i.qty}\n`; });
+  msg += `\n*Total: ₹${Cart.getTotal().toLocaleString('en-IN')}*`;
+
+  setTimeout(() => {
+    window.open(`https://wa.me/919999999999?text=${encodeURIComponent(msg)}`, '_blank');
+    Cart.clear();
+    document.getElementById('cart-main').style.display = 'none';
+    document.getElementById('order-success').style.display = 'block';
+  }, 800);
+}
+
+document.addEventListener('DOMContentLoaded', renderCartPage);
+</script>
+</body>
+</html>

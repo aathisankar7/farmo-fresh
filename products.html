@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Products — FarmOFresh | Fresh Farm Produce</title>
+  <meta name="description" content="Browse all fresh fruits, vegetables, greens, tender coconut, sugarcane juice and combo boxes from FarmOFresh. Farm-sourced, delivered in 24 hours.">
+  <link rel="icon" type="image/png" href="assets/images/fruits.png">
+  <link rel="stylesheet" href="css/root.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .products-page { min-height: 100vh; background: var(--cream-white); }
+    .products-layout { display: grid; grid-template-columns: 280px 1fr; gap: var(--space-2xl); align-items: start; padding: var(--space-4xl) 0; }
+    .sidebar { background: white; border-radius: var(--radius-lg); padding: var(--space-xl); box-shadow: var(--shadow-md); position: sticky; top: 100px; }
+    .sidebar-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--deep-forest); margin-bottom: var(--space-lg); padding-bottom: var(--space-sm); border-bottom: 2px solid var(--sky-mint); }
+    .filter-group { margin-bottom: var(--space-xl); }
+    .filter-group h4 { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8a9a8a; margin-bottom: var(--space-md); }
+    .filter-option { display: flex; align-items: center; gap: var(--space-sm); padding: 0.5rem 0; cursor: pointer; }
+    .filter-option input { accent-color: var(--leaf-green); }
+    .filter-option label { font-size: 0.9rem; color: var(--deep-forest); cursor: pointer; flex: 1; }
+    .filter-option .count { font-size: 0.75rem; color: #aaa; }
+    .price-range { display: flex; gap: var(--space-sm); align-items: center; }
+    .price-range input { width: 80px; padding: 0.4rem 0.6rem; border: 1.5px solid #e0eae0; border-radius: var(--radius-sm); font-size: 0.85rem; }
+    .products-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-xl); flex-wrap: wrap; gap: 1rem; }
+    .products-count { font-size: 0.9rem; color: #6a8a6a; }
+    .sort-select { padding: 0.6rem 1rem; border: 1.5px solid #e0eae0; border-radius: var(--radius-md); font-family: var(--font-body); font-size: 0.875rem; color: var(--deep-forest); background: white; }
+    .search-bar { display: flex; gap: var(--space-sm); margin-bottom: var(--space-xl); }
+    .search-bar input { flex: 1; padding: 0.9rem 1.2rem; border: 2px solid #e0eae0; border-radius: var(--radius-full); font-family: var(--font-body); font-size: 0.95rem; transition: border-color var(--dur-normal); }
+    .search-bar input:focus { border-color: var(--leaf-green); outline: none; }
+    .cat-pills { display: flex; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: var(--space-xl); }
+    .cat-pill { padding: 0.5rem 1.2rem; border-radius: var(--radius-full); border: 1.5px solid #e0eae0; background: white; font-size: 0.83rem; font-weight: 500; color: #6a8a6a; cursor: pointer; transition: all var(--dur-normal) var(--ease-spring); }
+    .cat-pill:hover, .cat-pill.active { background: var(--leaf-green); color: white; border-color: var(--leaf-green); }
+    .products-grid-full { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg); }
+    @media (max-width: 1200px) { .products-layout { grid-template-columns: 240px 1fr; } }
+    @media (max-width: 900px) { .products-layout { grid-template-columns: 1fr; } .sidebar { position: static; } .products-grid-full { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 576px) { .products-grid-full { grid-template-columns: 1fr; } }
+    .no-results { text-align: center; padding: var(--space-4xl) 0; color: #8a9a8a; }
+    .no-results .icon { font-size: 3rem; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+<header class="main-header">
+  <div class="announcement-bar"> Free delivery on orders above ₹299 • Order before 10 AM for same-day delivery</div>
+
+  <nav class="navbar scrolled" id="main-nav">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="index.html" class="navbar-logo">
+          <img src="assets/images/logo.png" alt="FarmOFresh Logo" style="height:56px; width:auto; border-radius:8px; object-fit:contain;">
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html" style="color:var(--leaf-green);font-weight:700">Products</a></li>
+          <li><a href="juices.html">Fresh Juices</a></li>
+          <li><a href="subscriptions.html">Subscribe</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="cart.html" class="nav-cart" data-cart-open>
+            <div class="nav-cart-icon-box">
+              🛒
+              <span class="cart-badge" style="display:none">0</span>
+            </div>
+            Cart
+          </a>
+          <a href="contact.html#whatsapp" class="btn btn-whatsapp btn-sm"> Order Now</a>
+          <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<div class="mobile-overlay" id="mobile-overlay"></div>
+<aside class="mobile-menu" id="mobile-menu">
+  <button class="mobile-menu-close" id="mobile-close"></button>
+  <div class="mobile-nav-links">
+    <a href="index.html"> Home</a>
+    <a href="products.html"> Products</a>
+    <a href="juices.html"> Juices</a>
+    <a href="subscriptions.html"> Subscribe</a>
+    <a href="about.html"> About</a>
+    <a href="contact.html"> Contact</a>
+  </div>
+  <a href="contact.html#whatsapp" class="btn btn-whatsapp" style="margin-top:auto;justify-content:center"> Order on WhatsApp</a>
+</aside>
+
+<div class="page-hero" style="padding:7rem 0 4rem">
+  <div class="container page-hero-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>All Products</span>
+    </div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);color:white;margin-bottom:0.75rem">
+       Fresh From the Farm
+    </h1>
+    <p style="color:rgba(255,255,255,0.85);font-size:1.05rem">
+      Browse 50+ farm-fresh products. Harvested daily, delivered in 24 hours.
+    </p>
+  </div>
+</div>
+
+<div class="products-page">
+  <div class="container">
+    <div class="products-layout">
+      <!-- Sidebar Filters -->
+      <aside class="sidebar load-seq-1">
+        <div class="sidebar-title"> Filter Products</div>
+
+        <div class="filter-group">
+          <h4>Categories</h4>
+          <div class="filter-option">
+            <input type="radio" name="cat" id="f-all" value="all" checked>
+            <label for="f-all">All Products</label>
+            <span class="count">16</span>
+          </div>
+          <div class="filter-option">
+            <input type="radio" name="cat" id="f-fruits" value="fruits">
+            <label for="f-fruits"> Fresh Fruits</label>
+            <span class="count">4</span>
+          </div>
+          <div class="filter-option">
+            <input type="radio" name="cat" id="f-veg" value="vegetables">
+            <label for="f-veg"> Vegetables</label>
+            <span class="count">4</span>
+          </div>
+          <div class="filter-option">
+            <input type="radio" name="cat" id="f-greens" value="greens">
+            <label for="f-greens"> Fresh Greens</label>
+            <span class="count">3</span>
+          </div>
+          <div class="filter-option">
+            <input type="radio" name="cat" id="f-coconut" value="coconut">
+            <label for="f-coconut"> Tender Coconut</label>
+            <span class="count">2</span>
+          </div>
+          <div class="filter-option">
+            <input type="radio" name="cat" id="f-juices" value="juices">
+            <label for="f-juices"> Fresh Juices</label>
+            <span class="count">2</span>
+          </div>
+          <div class="filter-option">
+            <input type="radio" name="cat" id="f-boxes" value="boxes">
+            <label for="f-boxes"> Combo Boxes</label>
+            <span class="count">2</span>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h4>Price Range</h4>
+          <div class="price-range">
+            <input type="number" id="price-min" placeholder="Min" min="0" class="form-input" style="padding:0.5rem">
+            <span>—</span>
+            <input type="number" id="price-max" placeholder="Max" class="form-input" style="padding:0.5rem">
+          </div>
+          <button class="btn btn-primary btn-sm" style="margin-top:0.75rem;width:100%;justify-content:center" onclick="applyPriceFilter()">Apply</button>
+        </div>
+
+        <div class="filter-group">
+          <h4>Stock Status</h4>
+          <div class="filter-option">
+            <input type="checkbox" id="in-stock" checked>
+            <label for="in-stock">In Stock Only</label>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h4>Sort By</h4>
+          <select class="form-select" id="sort-select" onchange="applySort()">
+            <option value="featured">Featured</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+
+        <button class="btn btn-outline btn-sm" style="width:100%;justify-content:center" onclick="resetFilters()">Reset Filters</button>
+      </aside>
+
+      <!-- Products Main -->
+      <main class="products-main">
+        <!-- Search -->
+        <div class="search-bar load-seq-2">
+          <input type="text" id="search-input" placeholder=" Search fresh produce..." class="form-input"
+            oninput="debounceSearch(this.value)">
+        </div>
+
+        <!-- Category pills -->
+        <div class="cat-pills load-seq-3" role="tablist">
+          <button class="cat-pill active" data-cat="all"> All</button>
+          <button class="cat-pill" data-cat="fruits"> Fruits</button>
+          <button class="cat-pill" data-cat="vegetables"> Vegetables</button>
+          <button class="cat-pill" data-cat="greens"> Greens</button>
+          <button class="cat-pill" data-cat="coconut"> Coconut</button>
+          <button class="cat-pill" data-cat="juices"> Juices</button>
+          <button class="cat-pill" data-cat="boxes"> Boxes</button>
+        </div>
+
+        <!-- Header -->
+        <div class="products-header load-seq-4">
+          <span class="products-count" id="product-count">Showing 16 products</span>
+        </div>
+
+        <!-- Grid -->
+        <div class="products-grid-full stagger-children" id="products-full-grid"></div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- Cart sidebar -->
+<div class="mobile-overlay" id="cart-overlay"></div>
+<aside class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-sidebar-header">
+    <h2 class="cart-sidebar-title"> Cart</h2>
+    <button class="cart-close" id="cart-close"></button>
+  </div>
+  <div class="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span class="cart-total-amount">₹0</span></div>
+    <a href="cart.html" class="btn btn-primary" style="justify-content:center">Checkout →</a>
+    <button class="btn btn-whatsapp" id="btn-whatsapp-cart" style="width:100%;justify-content:center"> WhatsApp Order</button>
+  </div>
+</aside>
+
+<!-- Footer -->
+<footer class="footer" style="margin-top:var(--space-4xl)">
+  <div class="container" style="position:relative;z-index:2;padding-top:3rem">
+    <div style="text-align:center;padding-bottom:var(--space-xl)">
+      <p style="color:rgba(255,255,255,0.6);font-size:0.85rem">© 2026 FarmOFresh. All rights reserved. Made with </p>
+      <div style="margin-top:1rem;display:flex;justify-content:center;gap:2rem;flex-wrap:wrap">
+        <a href="index.html" style="color:rgba(255,255,255,0.65);font-size:0.85rem">Home</a>
+        <a href="products.html" style="color:rgba(255,255,255,0.65);font-size:0.85rem">Products</a>
+        <a href="about.html" style="color:rgba(255,255,255,0.65);font-size:0.85rem">About</a>
+        <a href="contact.html" style="color:rgba(255,255,255,0.65);font-size:0.85rem">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="wa-float">
+  <a href="https://wa.me/919999999999?text=Hi%20FarmOFresh!" class="wa-float-btn" target="_blank" rel="noopener"></a>
+  <div class="wa-tooltip">Order on WhatsApp</div>
+</div>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/core.js"></script>
+<script>
+let currentProducts = [...PRODUCTS];
+
+function renderProducts(list) {
+  const grid = document.getElementById('products-full-grid');
+  const count = document.getElementById('product-count');
+  if (!grid) return;
+  count.textContent = `Showing ${list.length} product${list.length !== 1 ? 's' : ''}`;
+  if (list.length === 0) {
+    grid.innerHTML = `<div class="no-results" style="grid-column:1/-1"><div class="icon"></div><p>No products found. Try adjusting your filters.</p></div>`;
+    return;
+  }
+  grid.innerHTML = list.map(p => renderProductCard(p)).join('');
+  initAddToCartButtons();
+  initScrollAnimations();
+}
+
+function filterByCategory(cat) {
+  currentProducts = cat === 'all' ? [...PRODUCTS] : PRODUCTS.filter(p => p.category === cat);
+  renderProducts(currentProducts);
+}
+
+// Category pills
+document.querySelectorAll('.cat-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterByCategory(btn.dataset.cat);
+    // sync radio
+    const radio = document.querySelector(`input[name="cat"][value="${btn.dataset.cat}"]`);
+    if (radio) radio.checked = true;
+  });
+});
+
+// Sidebar radios
+document.querySelectorAll('input[name="cat"]').forEach(radio => {
+  radio.addEventListener('change', () => {
+    filterByCategory(radio.value);
+    document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+    document.querySelector(`.cat-pill[data-cat="${radio.value}"]`)?.classList.add('active');
+  });
+});
+
+// Search
+let searchTimer;
+function debounceSearch(val) {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    const q = val.toLowerCase().trim();
+    if (!q) { renderProducts(currentProducts); return; }
+    const result = currentProducts.filter(p =>
+      p.name.toLowerCase().includes(q) ||
+      p.description.toLowerCase().includes(q) ||
+      p.categoryLabel.toLowerCase().includes(q)
+    );
+    renderProducts(result);
+  }, 300);
+}
+
+// Sort
+function applySort() {
+  const val = document.getElementById('sort-select').value;
+  let sorted = [...currentProducts];
+  if (val === 'price-low') sorted.sort((a,b) => a.price - b.price);
+  else if (val === 'price-high') sorted.sort((a,b) => b.price - a.price);
+  else if (val === 'rating') sorted.sort((a,b) => b.rating - a.rating);
+  else sorted = sorted.filter(p => p.featured).concat(sorted.filter(p => !p.featured));
+  renderProducts(sorted);
+}
+
+// Price filter
+function applyPriceFilter() {
+  const min = parseInt(document.getElementById('price-min').value) || 0;
+  const max = parseInt(document.getElementById('price-max').value) || Infinity;
+  const filtered = currentProducts.filter(p => p.price >= min && p.price <= max);
+  renderProducts(filtered);
+}
+
+// Reset
+function resetFilters() {
+  currentProducts = [...PRODUCTS];
+  document.querySelector('input[name="cat"][value="all"]').checked = true;
+  document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+  document.querySelector('.cat-pill[data-cat="all"]').classList.add('active');
+  document.getElementById('price-min').value = '';
+  document.getElementById('price-max').value = '';
+  document.getElementById('search-input').value = '';
+  renderProducts(currentProducts);
+}
+
+// Check URL param
+document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const cat = params.get('cat') || 'all';
+  filterByCategory(cat);
+  if (cat !== 'all') {
+    document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+    document.querySelector(`.cat-pill[data-cat="${cat}"]`)?.classList.add('active');
+    const radio = document.querySelector(`input[name="cat"][value="${cat}"]`);
+    if (radio) radio.checked = true;
+  }
+});
+</script>
+</body>
+</html>

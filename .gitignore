@@ -1,0 +1,7 @@
+*.DS_Store
+.agents
+node_modules
+*.log
+.env
+__pycache__
+/Users/aathi/.gemini/antigravity

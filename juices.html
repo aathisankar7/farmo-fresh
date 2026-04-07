@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fresh Juices — FarmOFresh | Made-to-Order Sugarcane Juice</title>
+  <meta name="description" content="Made-to-order fresh sugarcane juice and mixed fruit juices from FarmOFresh. No preservatives. Delivered cold within 60 minutes.">
+  <link rel="icon" type="image/png" href="assets/images/fruits.png">
+  <link rel="stylesheet" href="css/root.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .juice-hero{background:linear-gradient(135deg,#1a3d1a,#2E7D32,#4CAF50);padding:8rem 0 5rem;position:relative;overflow:hidden}
+    .juice-hero::before{content:'';position:absolute;inset:0;background:url('assets/images/sugarcane_juice.png') center/cover;opacity:0.18}
+    .juices-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-xl);padding:var(--space-5xl) 0}
+    .juice-card{background:white;border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-md);transition:all var(--dur-normal) var(--ease-spring)}
+    .juice-card:hover{transform:translateY(-10px) scale(1.02);box-shadow:var(--shadow-xl)}
+    .juice-card-img{position:relative;aspect-ratio:4/3;overflow:hidden}
+    .juice-card-img img{width:100%;height:100%;object-fit:cover;transition:transform var(--dur-slower) var(--ease-smooth)}
+    .juice-card:hover .juice-card-img img{transform:scale(1.1)}
+    .juice-card-body{padding:var(--space-xl)}
+    .juice-card-name{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--deep-forest);margin-bottom:var(--space-sm)}
+    .juice-card-desc{font-size:0.875rem;color:#6a8a6a;line-height:1.65;margin-bottom:var(--space-md)}
+    .juice-tag{display:inline-block;background:var(--sky-mint);color:var(--leaf-green);padding:0.25rem 0.75rem;border-radius:var(--radius-full);font-size:0.75rem;font-weight:600;margin:2px 2px 2px 0}
+    .juice-price-row{display:flex;align-items:center;justify-content:space-between;margin-top:var(--space-md)}
+    .juice-price{font-family:var(--font-display);font-size:1.4rem;font-weight:700;color:var(--leaf-green)}
+    .process-how{background:var(--deep-forest);padding:var(--space-5xl) 0}
+    .how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-xl);margin-top:var(--space-3xl)}
+    .how-step{text-align:center;color:white}
+    .how-icon{width:72px;height:72px;border-radius:50%;background:var(--glass-white);display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto var(--space-md);border:2px solid var(--glass-border);transition:all var(--dur-normal) var(--ease-spring)}
+    .how-step:hover .how-icon{background:var(--lime-fresh);transform:scale(1.15) rotate(-5deg)}
+    @media(max-width:900px){.juices-grid{grid-template-columns:1fr 1fr}.how-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:576px){.juices-grid{grid-template-columns:1fr}.how-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header class="main-header">
+  <div class="announcement-bar"> Fresh juice delivered in 60 minutes • Zero preservatives guaranteed</div>
+
+  <nav class="navbar scrolled" id="main-nav">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="index.html" class="navbar-logo">
+          <img src="assets/images/logo.png" alt="FarmOFresh Logo" style="height:56px; width:auto; border-radius:8px; object-fit:contain;">
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="juices.html" style="color:var(--leaf-green);font-weight:700">Juices</a></li>
+          <li><a href="subscriptions.html">Subscribe</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="cart.html" class="nav-cart" data-cart-open>
+            <div class="nav-cart-icon-box">
+              🛒
+              <span class="cart-badge" style="display:none">0</span>
+            </div>
+            Cart
+          </a>
+          <a href="contact.html#whatsapp" class="btn btn-whatsapp btn-sm"> Order Juice</a>
+          <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="mobile-overlay" id="mobile-overlay"></div>
+<aside class="mobile-menu" id="mobile-menu">
+  <button class="mobile-menu-close" id="mobile-close"></button>
+  <div class="mobile-nav-links">
+    <a href="index.html"> Home</a><a href="products.html"> Products</a>
+    <a href="juices.html"> Juices</a><a href="subscriptions.html"> Subscribe</a>
+    <a href="about.html"> About</a><a href="contact.html"> Contact</a>
+  </div>
+  <a href="contact.html#whatsapp" class="btn btn-whatsapp" style="margin-top:auto;justify-content:center"> Order on WhatsApp</a>
+</aside>
+
+<!-- Hero -->
+<section class="juice-hero" aria-label="Fresh juices hero">
+  <div class="container" style="position:relative;z-index:1">
+    <div class="breadcrumb" style="margin-bottom:var(--space-xl)">
+      <a href="index.html" style="color:rgba(255,255,255,0.7)">Home</a>
+      <span class="breadcrumb-sep" style="color:rgba(255,255,255,0.4)">›</span>
+      <span style="color:white">Fresh Juices</span>
+    </div>
+    <div class="hero-eyebrow hero-badge" style="margin-bottom:var(--space-xl)">
+      <span class="dot"></span> Made to Order • Delivered in 60 Minutes
+    </div>
+    <h1 class="hero-title" style="font-size:clamp(2.5rem,5vw,4.5rem);font-family:'Playfair Display',serif;color:white;margin-bottom:var(--space-md)">
+      Pure. Fresh.<br><em class="accent" style="color:var(--lime-fresh)">Made for You.</em>
+    </h1>
+    <p style="color:rgba(255,255,255,0.85);font-size:1.1rem;max-width:520px;line-height:1.7;margin-bottom:var(--space-xl)">
+      Every glass pressed fresh the moment you order. No preservatives, no dilution — just the purest flavours from nature's best ingredients.
+    </p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap">
+      <a href="#juice-menu" class="btn btn-primary btn-lg"> Order Fresh Juice</a>
+      <a href="contact.html#whatsapp" class="btn btn-whatsapp btn-lg"> WhatsApp Order</a>
+    </div>
+  </div>
+</section>
+
+<!-- Why our juice -->
+<section style="background:var(--cream-white);padding:var(--space-4xl) 0" aria-label="Why our juice">
+  <div class="container">
+    <div class="grid-4 stagger-children">
+      <div style="text-align:center;padding:var(--space-xl);background:white;border-radius:var(--radius-lg);box-shadow:var(--shadow-md)">
+        <div style="font-size:2.2rem;margin-bottom:var(--space-md)"></div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:0.5rem;color:var(--deep-forest)">Farm Sugarcane</h3>
+        <p style="font-size:0.85rem;color:#6a8a6a;line-height:1.6">Fresh cane stalks sourced daily from local farms. Never stored for more than 12 hours.</p>
+      </div>
+      <div style="text-align:center;padding:var(--space-xl);background:white;border-radius:var(--radius-lg);box-shadow:var(--shadow-md)">
+        <div style="font-size:2.2rem;margin-bottom:var(--space-md)"></div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:0.5rem;color:var(--deep-forest)">Pressed on Order</h3>
+        <p style="font-size:0.85rem;color:#6a8a6a;line-height:1.6">Your juice is cold-pressed the moment your order is confirmed. Not stored. Not reheated.</p>
+      </div>
+      <div style="text-align:center;padding:var(--space-xl);background:white;border-radius:var(--radius-lg);box-shadow:var(--shadow-md)">
+        <div style="font-size:2.2rem;margin-bottom:var(--space-md)"></div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:0.5rem;color:var(--deep-forest)">Cold Delivery</h3>
+        <p style="font-size:0.85rem;color:#6a8a6a;line-height:1.6">Delivered in insulated cold pouches. Stays cold for 4+ hours. Drink straight from the pouch.</p>
+      </div>
+      <div style="text-align:center;padding:var(--space-xl);background:white;border-radius:var(--radius-lg);box-shadow:var(--shadow-md)">
+        <div style="font-size:2.2rem;margin-bottom:var(--space-md)"></div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:0.5rem;color:var(--deep-forest)">Zero Additives</h3>
+        <p style="font-size:0.85rem;color:#6a8a6a;line-height:1.6">No water, no sugar, no concentrates, no preservatives. What you see is what you get — pure nature.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Juice menu -->
+<section id="juice-menu" style="background:white;padding:var(--space-5xl) 0" aria-label="Juice menu">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-eyebrow">Our Juice Menu</div>
+      <h2 class="section-title">Choose Your <span class="text-gradient">Fresh Press</span></h2>
+    </div>
+    <div class="juices-grid stagger-children">
+      <div class="juice-card">
+        <div class="juice-card-img">
+          <img src="assets/images/sugarcane_juice.png" alt="Classic Sugarcane Juice" loading="lazy">
+          <div style="position:absolute;top:1rem;left:1rem"><span class="badge badge-green"> Best Seller</span></div>
+        </div>
+        <div class="juice-card-body">
+          <div style="font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--lime-fresh);margin-bottom:4px">Sugarcane</div>
+          <div class="juice-card-name">Classic Sugarcane</div>
+          <div class="juice-card-desc">Pure cold-pressed sugarcane juice with a hint of ginger and fresh lime. Natural sweetness at its finest.</div>
+          <div>
+            <span class="juice-tag">Cold Pressed</span>
+            <span class="juice-tag">No Sugar</span>
+            <span class="juice-tag">With Ginger</span>
+          </div>
+          <div class="juice-price-row">
+            <span class="juice-price">₹80 <span style="font-size:0.8rem;font-weight:400;color:#aaa">/ 500ml</span></span>
+            <a href="https://wa.me/919999999999?text=Hi! I want to order Classic Sugarcane Juice (500ml)." class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener"> Order</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="juice-card">
+        <div class="juice-card-img">
+          <img src="assets/images/sugarcane_juice.png" alt="Ginger Mint Special" loading="lazy">
+          <div style="position:absolute;top:1rem;left:1rem"><span class="badge badge-orange"> Spicy Hit</span></div>
+        </div>
+        <div class="juice-card-body">
+          <div style="font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--lime-fresh);margin-bottom:4px">Sugarcane Special</div>
+          <div class="juice-card-name">Ginger Mint Special</div>
+          <div class="juice-card-desc">Sugarcane juice blended with fresh ginger, mint leaves, and black salt. A cooling, energising kick.</div>
+          <div>
+            <span class="juice-tag">Energising</span>
+            <span class="juice-tag">Cooling</span>
+            <span class="juice-tag">Digestive</span>
+          </div>
+          <div class="juice-price-row">
+            <span class="juice-price">₹90 <span style="font-size:0.8rem;font-weight:400;color:#aaa">/ 500ml</span></span>
+            <a href="https://wa.me/919999999999?text=Hi! I want to order Ginger Mint Sugarcane Juice (500ml)." class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener"> Order</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="juice-card">
+        <div class="juice-card-img">
+          <img src="assets/images/fruits.png" alt="Mango Papaya Blend" loading="lazy">
+          <div style="position:absolute;top:1rem;left:1rem"><span class="badge badge-green"> Seasonal</span></div>
+        </div>
+        <div class="juice-card-body">
+          <div style="font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--lime-fresh);margin-bottom:4px">Fruit Blend</div>
+          <div class="juice-card-name">Mango Papaya Blend</div>
+          <div class="juice-card-desc">Freshly blended Alphonso mango and golden papaya. Tropical, creamy, and naturally sweet.</div>
+          <div>
+            <span class="juice-tag">Vitamin C</span>
+            <span class="juice-tag">No Added Sugar</span>
+            <span class="juice-tag">Cold Blend</span>
+          </div>
+          <div class="juice-price-row">
+            <span class="juice-price">₹120 <span style="font-size:0.8rem;font-weight:400;color:#aaa">/ 500ml</span></span>
+            <a href="https://wa.me/919999999999?text=Hi! I want to order Mango Papaya Blend (500ml)." class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener"> Order</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="juice-card">
+        <div class="juice-card-img">
+          <img src="assets/images/produce_flatlay.png" alt="Pomegranate Fresh" loading="lazy">
+          <div style="position:absolute;top:1rem;left:1rem"><span class="badge badge-green"> Heart Healthy</span></div>
+        </div>
+        <div class="juice-card-body">
+          <div style="font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--lime-fresh);margin-bottom:4px">Fresh Press</div>
+          <div class="juice-card-name">Pomegranate Fresh</div>
+          <div class="juice-card-desc">Cold-pressed pomegranate juice. Deep ruby red, rich in antioxidants. Pure and undiluted.</div>
+          <div>
+            <span class="juice-tag">Antioxidant Rich</span>
+            <span class="juice-tag">Cold Pressed</span>
+          </div>
+          <div class="juice-price-row">
+            <span class="juice-price">₹150 <span style="font-size:0.8rem;font-weight:400;color:#aaa">/ 500ml</span></span>
+            <a href="https://wa.me/919999999999?text=Hi! I want to order Pomegranate Fresh Juice (500ml)." class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener"> Order</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="juice-card">
+        <div class="juice-card-img">
+          <img src="assets/images/vegetables.png" alt="Green Detox Juice" loading="lazy">
+          <div style="position:absolute;top:1rem;left:1rem"><span class="badge badge-green"> Detox</span></div>
+        </div>
+        <div class="juice-card-body">
+          <div style="font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--lime-fresh);margin-bottom:4px">Green Juice</div>
+          <div class="juice-card-name">Green Detox Blend</div>
+          <div class="juice-card-desc">Spinach, cucumber, ginger, lemon, and sugarcane base. A powerhouse green juice that actually tastes good.</div>
+          <div>
+            <span class="juice-tag">Iron Rich</span>
+            <span class="juice-tag">Detox</span>
+            <span class="juice-tag">Alkaline</span>
+          </div>
+          <div class="juice-price-row">
+            <span class="juice-price">₹110 <span style="font-size:0.8rem;font-weight:400;color:#aaa">/ 500ml</span></span>
+            <a href="https://wa.me/919999999999?text=Hi! I want to order Green Detox Blend (500ml)." class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener"> Order</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="juice-card">
+        <div class="juice-card-img">
+          <img src="assets/images/fruits.png" alt="Seasonal Fruit Mix" loading="lazy">
+          <div style="position:absolute;top:1rem;left:1rem"><span class="badge badge-orange"> Value Pack</span></div>
+        </div>
+        <div class="juice-card-body">
+          <div style="font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--lime-fresh);margin-bottom:4px">Party Pack</div>
+          <div class="juice-card-name">Juice Family Pack</div>
+          <div class="juice-card-desc">2x Sugarcane (500ml) + 1x Mango Blend (500ml) + 1x Green Detox (500ml). Perfect for family or office.</div>
+          <div>
+            <span class="juice-tag">4 Bottles</span>
+            <span class="juice-tag">Save ₹80</span>
+            <span class="juice-tag">Party Ready</span>
+          </div>
+          <div class="juice-price-row">
+            <span class="juice-price">₹320 <span style="font-size:0.8rem;font-weight:400;color:#aaa;text-decoration:line-through">₹400</span></span>
+            <a href="https://wa.me/919999999999?text=Hi! I want to order the Juice Family Pack." class="btn btn-orange btn-sm" target="_blank" rel="noopener"> Order</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="process-how" aria-label="How we make juice">
+  <div class="container">
+    <div class="text-center reveal" style="position:relative;z-index:1">
+      <div class="section-eyebrow" style="color:var(--lime-fresh)">The Process</div>
+      <h2 class="section-title" style="color:white">Farm Fresh in <span style="color:var(--lime-fresh)">4 Steps</span></h2>
+    </div>
+    <div class="how-grid stagger-children">
+      <div class="how-step">
+        <div class="how-icon"></div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:0.5rem">Daily Farm Harvest</h3>
+        <p style="font-size:0.85rem;color:rgba(255,255,255,0.7);line-height:1.6">Fresh cane stalks arrive from our partner farms every morning. Never stored overnight.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-icon"></div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:0.5rem">Your Order Triggers Press</h3>
+        <p style="font-size:0.85rem;color:rgba(255,255,255,0.7);line-height:1.6">The moment you order, we press your juice. This is the only way to guarantee absolute freshness.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-icon"></div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:0.5rem">Cold Pack & Seal</h3>
+        <p style="font-size:0.85rem;color:rgba(255,255,255,0.7);line-height:1.6">Sealed in hygenic cold pouches with ice packs. Ready for delivery within 20 minutes of pressing.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-icon"></div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:0.5rem">60-Min Delivery</h3>
+        <p style="font-size:0.85rem;color:rgba(255,255,255,0.7);line-height:1.6">Door-to-door within 60 minutes. Stays cold for 4+ hours. Shake well and enjoy!</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:var(--space-3xl);position:relative;z-index:1">
+      <a href="https://wa.me/919999999999?text=Hi FarmOFresh! I want to order fresh juice." class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+         Order Your Juice Now
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container" style="position:relative;z-index:2;padding-top:3rem;text-align:center">
+    <p style="color:rgba(255,255,255,0.6);font-size:0.85rem">© 2026 FarmOFresh.  — <a href="index.html" style="color:var(--lime-fresh)">Back to Home</a></p>
+  </div>
+</footer>
+
+<div class="wa-float">
+  <a href="https://wa.me/919999999999?text=Hi! I want to order fresh juice from FarmOFresh!" class="wa-float-btn" target="_blank" rel="noopener"></a>
+  <div class="wa-tooltip">Order Juice Now</div>
+</div>
+
+<div class="mobile-overlay" id="cart-overlay"></div>
+<aside class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-sidebar-header"><h2 class="cart-sidebar-title"> Cart</h2><button class="cart-close" id="cart-close"></button></div>
+  <div class="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span class="cart-total-amount">₹0</span></div>
+    <a href="cart.html" class="btn btn-primary" style="justify-content:center">Checkout →</a>
+    <button class="btn btn-whatsapp" id="btn-whatsapp-cart" style="width:100%;justify-content:center"> WhatsApp Order</button>
+  </div>
+</aside>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/core.js"></script>
+</body>
+</html>
